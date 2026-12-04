@@ -1,0 +1,102 @@
+{
+	"geode": "6.1.0",
+	"gd": {
+		"win": "2.2091",
+		"mac": "2.2091",
+		"android": "2.2091",
+		"ios": "2.2091"
+	},
+	"id": "yourname.input-buffer",
+	"name": "Input Buffer",
+	"version": "v1.0.0",
+	"developer": "YourName",
+	"description": "Remembers clicks you made slightly too early, with a toggle for every gamemode.",
+	"repository": "https://github.com/YourName/input-buffer",
+	"tags": ["gameplay", "enhancement"],
+	"settings": {
+		"general-title": {
+			"type": "title",
+			"name": "General"
+		},
+		"enabled": {
+			"type": "bool",
+			"name": "Enable Input Buffer",
+			"description": "Master switch for the whole mod.",
+			"default": true
+		},
+		"buffer-window": {
+			"type": "int",
+			"name": "Buffer Window (ms)",
+			"description": "How long an early click is remembered, counted from when you pressed. <cy>60-120 ms</c> feels natural; higher values are more forgiving but can trigger orbs you meant to skip.",
+			"default": 100,
+			"min": 0,
+			"max": 300,
+			"control": {
+				"arrows": true,
+				"arrow-step": 10,
+				"slider": true,
+				"slider-step": 5,
+				"input": true
+			}
+		},
+		"platformer": {
+			"type": "bool",
+			"name": "Buffer in Platformer Levels",
+			"description": "Also buffer the jump button in platformer mode.",
+			"default": true
+		},
+		"modes-title": {
+			"type": "title",
+			"name": "Gamemodes",
+			"description": "Pick which gamemodes get buffered clicks. Ship and wave are off by default because holding longer changes how they fly."
+		},
+		"mode-cube": {
+			"type": "bool",
+			"name": "Cube",
+			"description": "Early clicks before landing or before an orb still jump.",
+			"default": true
+		},
+		"mode-ship": {
+			"type": "bool",
+			"name": "Ship",
+			"description": "Short taps are stretched into slightly longer holds. Off by default.",
+			"default": false
+		},
+		"mode-ball": {
+			"type": "bool",
+			"name": "Ball",
+			"description": "Early clicks before touching the ground still flip gravity.",
+			"default": true
+		},
+		"mode-ufo": {
+			"type": "bool",
+			"name": "UFO",
+			"description": "Buffers orb clicks for the UFO.",
+			"default": true
+		},
+		"mode-wave": {
+			"type": "bool",
+			"name": "Wave",
+			"description": "Short taps are stretched into slightly longer holds. Off by default.",
+			"default": false
+		},
+		"mode-robot": {
+			"type": "bool",
+			"name": "Robot",
+			"description": "Early clicks before landing still jump. The jump is released as soon as it starts, so hop height stays the same.",
+			"default": true
+		},
+		"mode-spider": {
+			"type": "bool",
+			"name": "Spider",
+			"description": "Early clicks before landing still teleport.",
+			"default": true
+		},
+		"mode-swing": {
+			"type": "bool",
+			"name": "Swing",
+			"description": "Buffers orb clicks for the swing.",
+			"default": true
+		}
+	}
+}
